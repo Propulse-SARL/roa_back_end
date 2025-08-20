@@ -10,6 +10,7 @@ class Stagiaire extends Model
     use HasFactory;
 
     protected $fillable = [
+        'user_id',
         'nom',
         'prenom',
         'age',
@@ -23,11 +24,22 @@ class Stagiaire extends Model
         'mot_de_passe',
         'image'
     ];
-
-    // Un stagiaire peut avoir plusieurs objectifs via la table pivot checkers
-    public function objectifs()
+      //un stagiaire peut avoir plusieurs objectifs
+      public function objectifs()
     {
-        return $this->belongsToMany(Objectif::class, 'checkers', 'stagiaire_id', 'objectif_id')
-                    ->withPivot('date_check');
+        return $this->hasMany(Objectif::class);
     }
+    // App\Models\Stagiaire.php
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+    /**
+     * Un stagiaire peut écrire plusieurs commentaires
+     */
+    public function commentaires()
+    {
+        return $this->hasMany(Commentaire::class);
+    }
+
 }

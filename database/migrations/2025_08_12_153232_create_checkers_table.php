@@ -11,11 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('checkers', function (Blueprint $table) {
+        Schema::create('commentaires', function (Blueprint $table) {
+            $table->id();
             $table->foreignId('stagiaire_id')->constrained('stagiaires')->onDelete('cascade');
             $table->foreignId('objectif_id')->constrained('objectifs')->onDelete('cascade');
-            $table->date('date_check');
-            $table->primary(['stagiaire_id', 'objectif_id']);
+            $table->text('commentaire');
+            $table->timestamps(); // 👉 ajoute cette ligne
         });
     }
 
@@ -24,6 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('checkers');
+        Schema::dropIfExists('commentaires');
     }
 };

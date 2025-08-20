@@ -13,12 +13,8 @@ return new class extends Migration
     {
         Schema::create('encadreurs', function (Blueprint $table) {
             $table->id();
-            $table->string('nom');
-            $table->string('prenom');
-            $table->integer('age');
-            $table->string('email')->unique();
+            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->string('departement');
-            $table->string('mot_de_passe');
             $table->timestamps();
         });
     }

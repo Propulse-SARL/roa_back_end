@@ -20,10 +20,9 @@ return new class extends Migration
             $table->integer('quantite');
             $table->date('debut');
             $table->date('fin');
-            $table->string('priorite');
             $table->string('statut');
-            $table->text('commentaire')->nullable();
             $table->foreignId('encadreur_id')->constrained('encadreurs')->onDelete('cascade');
+            $table->foreignId('stagiaire_id')->constrained('stagiaires')->onDelete('cascade');
             $table->timestamps();
         });
     }

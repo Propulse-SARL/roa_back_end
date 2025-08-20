@@ -17,10 +17,10 @@ class Objectif extends Model
         'quantite',
         'debut',
         'fin',
-        'priorite',
         'statut',
         'commentaire',
-        'encadreur_id'
+        'encadreur_id',
+        'stagiaire_id'
     ];
 
     // Un objectif appartient à un encadreur
@@ -28,11 +28,18 @@ class Objectif extends Model
     {
         return $this->belongsTo(Encadreur::class, 'encadreur_id');
     }
-
-    // Un objectif peut concerner plusieurs stagiaires via la table pivot checkers
-    public function stagiaires()
-    {
-        return $this->belongsToMany(Stagiaire::class, 'checkers', 'objectif_id', 'stagiaire_id')
-                    ->withPivot('date_check');
+    /**
+     * Un objectif appartient à un stagiaire
+     */
+   public function stagiaire() {
+        return $this->belongsTo(Stagiaire::class);
     }
+     /**
+     * Un objectif peut avoir plusieurs commentaires
+     */
+    public function commentaires()
+    {
+        return $this->hasMany(Commentaire::class);
+    }
+
 }
