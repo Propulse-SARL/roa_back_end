@@ -10,9 +10,44 @@ use App\Models\Objectif;
 use App\Models\Rapport;
 use App\Models\Stagiaire;
 
+/**
+ * @OA\Tag(
+ *     name="Stagiaire",
+ *     description="Opérations réservées aux stagiaires"
+ * )
+ */
+
 class StagiaireController extends Controller
 {
-    // Modifier son profil
+   /**
+     * @OA\Put(
+     *     path="/api/stagiaire/profil",
+     *     tags={"Stagiaire"},
+     *     summary="Modifier son profil",
+     *     description="Seul le stagiaire connecté peut modifier son profil",
+     *     security={{"sanctum":{}}},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\JsonContent(
+     *              required={"username","email","age","niv_scolaire","ecole","dte_debut_stage","dte_fin_stage","departement","statut","image"},
+     *              @OA\Property(property="username", type="string"),
+     *              @OA\Property(property="email", type="string", format="email"),
+     *              @OA\Property(property="password", type="string", nullable=true),
+     *              @OA\Property(property="age", type="integer"),
+     *              @OA\Property(property="niv_scolaire", type="string"),
+     *              @OA\Property(property="ecole", type="string"),
+     *              @OA\Property(property="dte_debut_stage", type="string", format="date"),
+     *              @OA\Property(property="dte_fin_stage", type="string", format="date"),
+     *              @OA\Property(property="departement", type="string"),
+     *              @OA\Property(property="statut", type="string"),
+     *              @OA\Property(property="image", type="string")
+     *          )
+     *     ),
+     *     @OA\Response(response=200, description="Profil mis à jour avec succès"),
+     *     @OA\Response(response=404, description="Stagiaire non trouvé"),
+     *     @OA\Response(response=401, description="Non autorisé")
+     * )
+     */
    public function modifierProfil(Request $request)
    {
     // Validation des données
@@ -46,14 +81,61 @@ class StagiaireController extends Controller
     return response()->json(['message' => 'Profil mis à jour avec succès.']);
     }
 
-    // Consulter le rapport
+     /**
+     * @OA\Post(
+     *     path="/api/stagiaire/objectifs/{objectifId}/valider",
+     *     tags={"Stagiaire"},
+     *     summary="Valider un objectif",
+     *     description="Le stagiaire valide un objectif comme terminé",
+     *     security={{"sanctum":{}}},
+     *     @OA\Parameter(
+     *         name="objectifId",
+     *         in="path",
+     *         required=true,
+     *         description="ID de l'objectif",
+     *         @OA\Schema(type="integer")
+     *     ),
+     *     @OA\Response(response=200, description="Objectif validé"),
+     *     @OA\Response(response=401, description="Non autorisé"),
+     *     @OA\Response(response=404, description="Objectif non trouvé")
+     * )
+     */
+public function validerObjectif($objectifId)
+{
+    $objectif = Objectif::findOrFail($objectifId);
+    $objectif->statut = 'terminé';
+    $objectif->save();
+
+    return response()->json(['message' => 'Objectif validé !']);
+}
+     /**
+     * @OA\Get(
+     *     path="/api/stagiaire/rapport",
+     *     tags={"Stagiaire"},
+     *     summary="Consulter son rapport",
+     *     description="Retourne le rapport du stagiaire connecté",
+     *     security={{"sanctum":{}}},
+     *     @OA\Response(response=200, description="Rapport récupéré avec succès"),
+     *     @OA\Response(response=401, description="Non autorisé")
+     * )
+     */
     public function consulterRapport()
     {
         // À adapter selon ta logique métier
         return response()->json(['rapport' => 'Contenu du rapport ici']);
     }
 
-    // Consulter tous ses objectifs
+      /**
+     * @OA\Get(
+     *     path="/api/stagiaire/objectifs",
+     *     tags={"Stagiaire"},
+     *     summary="Lister ses objectifs",
+     *     description="Retourne la liste des objectifs du stagiaire connecté",
+     *     security={{"sanctum":{}}},
+     *     @OA\Response(response=200, description="Liste des objectifs du stagiaire"),
+     *     @OA\Response(response=401, description="Non autorisé")
+     * )
+     */
     public function consulterObjectifs()
     {
         $stagiaire = Auth::user();
@@ -62,6 +144,32 @@ class StagiaireController extends Controller
         return response()->json($objectifs);
     }
 
+     /**
+     * @OA\Post(
+     *     path="/api/stagiaire/objectifs/{objectifId}/commentaires",
+     *     tags={"Stagiaire"},
+     *     summary="Ajouter ou mettre à jour un commentaire",
+     *     description="Le stagiaire peut commenter ou mettre à jour son commentaire sur un objectif",
+     *     security={{"sanctum":{}}},
+     *     @OA\Parameter(
+     *         name="objectifId",
+     *         in="path",
+     *         required=true,
+     *         description="ID de l'objectif",
+     *         @OA\Schema(type="integer")
+     *     ),
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\JsonContent(
+     *              required={"commentaire"},
+     *              @OA\Property(property="commentaire", type="string", maxLength=1000)
+     *         )
+     *     ),
+     *     @OA\Response(response=200, description="Commentaire ajouté ou mis à jour avec succès"),
+     *     @OA\Response(response=401, description="Non autorisé"),
+     *     @OA\Response(response=404, description="Objectif non trouvé")
+     * )
+     */
    public function ajouterCommentaire(Request $request, $objectifId)
    {
     $request->validate([
@@ -99,7 +207,25 @@ class StagiaireController extends Controller
    }
 
 
-   //recupere des commentaire d'un objectif
+  /**
+     * @OA\Get(
+     *     path="/api/stagiaire/objectifs/{objectifId}/commentaires",
+     *     tags={"Stagiaire"},
+     *     summary="Lister les commentaires d’un objectif",
+     *     description="Retourne tous les commentaires associés à un objectif",
+     *     security={{"sanctum":{}}},
+     *     @OA\Parameter(
+     *         name="objectifId",
+     *         in="path",
+     *         required=true,
+     *         description="ID de l'objectif",
+     *         @OA\Schema(type="integer")
+     *     ),
+     *     @OA\Response(response=200, description="Commentaires récupérés avec succès"),
+     *     @OA\Response(response=401, description="Non autorisé"),
+     *     @OA\Response(response=404, description="Objectif non trouvé")
+     * )
+     */
    public function commentairesParObjectif($objectifId)
    {
     $objectif = Objectif::with('commentaires.stagiaire')->findOrFail($objectifId);

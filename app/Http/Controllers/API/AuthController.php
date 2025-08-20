@@ -10,10 +10,35 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
 
+//ulilisation de la ducmentation de l5-swagger
+use OpenApi\Annotations as OA;
+
 class AuthController extends Controller
 {
         /**
-     * Authentification d'un utilisateur
+     * @OA\Post(
+     *     path="/api/login",
+     *     summary="Connexion d'un utilisateur",
+     *     description="Authentifie un utilisateur et retourne un token Sanctum.",
+     *     tags={"Authentification"},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\JsonContent(
+     *             required={"identifier","password"},
+     *             @OA\Property(property="identifier", type="string", example="admin@example.com"),
+     *             @OA\Property(property="password", type="string", example="secret123")
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Connexion réussie",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="message", type="string", example="Connexion réussie"),
+     *             @OA\Property(property="token", type="string", example="token_generé_par_sanctum")
+     *         )
+     *     ),
+     *     @OA\Response(response=422, description="Erreur de validation ou identifiants invalides")
+     * )
      */
     public function login(Request $request)
     {
@@ -44,7 +69,31 @@ class AuthController extends Controller
         ], 200);
     }
     /**
-     * Inscription d'un encadreur (uniquement admin)
+     * @OA\Post(
+     *     path="/api/register/encadreur",
+     *     summary="Créer un encadreur",
+     *     description="Uniquement un admin authentifié avec token peut créer un encadreur.",
+     *     tags={"Gestion Utilisateurs"},
+     *     security={{"sanctum": {}}},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\JsonContent(
+     *             required={"username","email","password"},
+     *             @OA\Property(property="username", type="string", example="encadreur1"),
+     *             @OA\Property(property="email", type="string", example="encadreur1@roa.com"),
+     *             @OA\Property(property="password", type="string", example="secret123"),
+     *             @OA\Property(property="departement", type="string", example="Informatique")
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="Encadreur créé avec succès",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="message", type="string", example="Encadreur créé avec succès"),
+     *             @OA\Property(property="data", type="object")
+     *         )
+     *     )
+     * )
      */
     public function registerEncadreur(Request $request)
     {
@@ -76,9 +125,39 @@ class AuthController extends Controller
             'data' => $encadreur,
         ], 201);
     }
-
     /**
-     * Inscription d'un stagiaire (uniquement admin)
+     * @OA\Post(
+     *     path="/api/register/stagiaire",
+     *     summary="Créer un stagiaire",
+     *     description="Uniquement un admin authentifié avec token peut créer un stagiaire.",
+     *     tags={"Gestion Utilisateurs"},
+     *     security={{"sanctum": {}}},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\JsonContent(
+     *             required={"username","email","password","age","niv_scolaire","ecole","dte_debut_stage","dte_fin_stage","departement","statut","image"},
+     *             @OA\Property(property="username", type="string", example="stagiaire1"),
+     *             @OA\Property(property="email", type="string", example="stagiaire1@roa.com"),
+     *             @OA\Property(property="password", type="string", example="secret123"),
+     *             @OA\Property(property="age", type="integer", example=22),
+     *             @OA\Property(property="niv_scolaire", type="string", example="Licence 3"),
+     *             @OA\Property(property="ecole", type="string", example="Université de Douala"),
+     *             @OA\Property(property="dte_debut_stage", type="string", format="date", example="2025-08-01"),
+     *             @OA\Property(property="dte_fin_stage", type="string", format="date", example="2025-12-01"),
+     *             @OA\Property(property="departement", type="string", example="Informatique"),
+     *             @OA\Property(property="statut", type="string", example="Actif"),
+     *             @OA\Property(property="image", type="string", example="stagiaire1.jpg")
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="Stagiaire créé avec succès",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="message", type="string", example="Stagiaire créé avec succès"),
+     *             @OA\Property(property="data", type="object")
+     *         )
+     *     )
+     * )
      */
     public function registerStagiaire(Request $request)
     {

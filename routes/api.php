@@ -23,7 +23,6 @@ Route::middleware(['auth:sanctum', RoleMiddleware::class . ':admin'])->group(fun
 Route::middleware(['auth:sanctum', RoleMiddleware::class . ':encadreur'])->group(function () {
     // Encadreur crée un objectif pour un stagiaire
     Route::post('objectifs/{stagiaireId}', [ObjectifController::class, 'creerObjectif']);
-
     // Liste des objectifs pour un stagiaire
     Route::get('stagiaires/{stagiaireId}/objectifs', [ObjectifController::class, 'objectifsStagiaire']);
 
@@ -31,14 +30,8 @@ Route::middleware(['auth:sanctum', RoleMiddleware::class . ':encadreur'])->group
 
     //modifier objectif
     Route::put('/objectifs/{id}', [ObjectifController::class, 'updateObjectif']);
-
-    //voir tous les objectifs du stagiaire
     Route::get('/stagiaires/{stagiaireId}/objectifs', [ObjectifController::class, 'getObjectifsByStagiaire']);
-
-    //voir un objectif précis
     Route::get('/objectifs/{id}', [ObjectifController::class, 'getObjectif']);
-
-    //supprimer l’objectif
     Route::delete('/objectifs/{id}', [ObjectifController::class, 'deleteObjectif']);
 });
 
@@ -66,6 +59,10 @@ Route::middleware('auth:sanctum')->group(function () {
 // Routes protegees par un sanctum et un middleware Roles
 Route::middleware(['auth:sanctum', RoleMiddleware::class . ':encadreur'])->group(function () {
     Route::put('/encadreur/profil', [EncadreurController::class, 'modifierProfil']);
+    // Route::post('/objectifs', [EncadreurController::class, 'creerObjectif']);
+    // Route::get('/objectifs/{id}', [EncadreurController::class, 'rechercherObjectif']);
+    // Route::put('/objectifs/{id}', [EncadreurController::class, 'modifierObjectif']);
+    // Route::delete('/objectifs/{id}', [EncadreurController::class, 'supprimerObjectif']);
     Route::get('/rapport', [EncadreurController::class, 'consulterRapport']);
 });
 

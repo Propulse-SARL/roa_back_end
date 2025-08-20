@@ -1,0 +1,1356 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "API ROA Backend",
+        "description": "Documentation de l'API ROA Backend avec Sanctum",
+        "contact": {
+            "email": "contact@roa.com"
+        },
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "http://my-default-host.com",
+            "description": "Serveur de développement"
+        }
+    ],
+    "paths": {
+        "/api/login": {
+            "post": {
+                "tags": [
+                    "Authentification"
+                ],
+                "summary": "Connexion d'un utilisateur",
+                "description": "Authentifie un utilisateur et retourne un token Sanctum.",
+                "operationId": "44212a9096e4b09358281e9ec8a0701d",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "identifier",
+                                    "password"
+                                ],
+                                "properties": {
+                                    "identifier": {
+                                        "type": "string",
+                                        "example": "admin@example.com"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "example": "secret123"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Connexion réussie",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Connexion réussie"
+                                        },
+                                        "token": {
+                                            "type": "string",
+                                            "example": "token_generé_par_sanctum"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Erreur de validation ou identifiants invalides"
+                    }
+                }
+            }
+        },
+        "/api/register/encadreur": {
+            "post": {
+                "tags": [
+                    "Gestion Utilisateurs"
+                ],
+                "summary": "Créer un encadreur",
+                "description": "Uniquement un admin authentifié avec token peut créer un encadreur.",
+                "operationId": "5e6eca77c5addfa59f5e69d8d0eef5dc",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "username",
+                                    "email",
+                                    "password"
+                                ],
+                                "properties": {
+                                    "username": {
+                                        "type": "string",
+                                        "example": "encadreur1"
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "example": "encadreur1@roa.com"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "example": "secret123"
+                                    },
+                                    "departement": {
+                                        "type": "string",
+                                        "example": "Informatique"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Encadreur créé avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Encadreur créé avec succès"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/register/stagiaire": {
+            "post": {
+                "tags": [
+                    "Gestion Utilisateurs"
+                ],
+                "summary": "Créer un stagiaire",
+                "description": "Uniquement un admin authentifié avec token peut créer un stagiaire.",
+                "operationId": "630cde126d197e4834e8dbad892bba0b",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "username",
+                                    "email",
+                                    "password",
+                                    "age",
+                                    "niv_scolaire",
+                                    "ecole",
+                                    "dte_debut_stage",
+                                    "dte_fin_stage",
+                                    "departement",
+                                    "statut",
+                                    "image"
+                                ],
+                                "properties": {
+                                    "username": {
+                                        "type": "string",
+                                        "example": "stagiaire1"
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "example": "stagiaire1@roa.com"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "example": "secret123"
+                                    },
+                                    "age": {
+                                        "type": "integer",
+                                        "example": 22
+                                    },
+                                    "niv_scolaire": {
+                                        "type": "string",
+                                        "example": "Licence 3"
+                                    },
+                                    "ecole": {
+                                        "type": "string",
+                                        "example": "Université de Douala"
+                                    },
+                                    "dte_debut_stage": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2025-08-01"
+                                    },
+                                    "dte_fin_stage": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2025-12-01"
+                                    },
+                                    "departement": {
+                                        "type": "string",
+                                        "example": "Informatique"
+                                    },
+                                    "statut": {
+                                        "type": "string",
+                                        "example": "Actif"
+                                    },
+                                    "image": {
+                                        "type": "string",
+                                        "example": "stagiaire1.jpg"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Stagiaire créé avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Stagiaire créé avec succès"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/profil": {
+            "put": {
+                "tags": [
+                    "Encadreur"
+                ],
+                "summary": "Modifier le profil de l'encadreur connecté",
+                "description": "L'encadreur peut modifier son profil (username, email, password, département). Requiert l'authentification Sanctum.",
+                "operationId": "3652f00492382aeb0db06e1bcace1f7a",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "username",
+                                    "email",
+                                    "departement"
+                                ],
+                                "properties": {
+                                    "username": {
+                                        "type": "string",
+                                        "example": "encadreur1"
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "example": "encadreur1@example.com"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "format": "password",
+                                        "example": "newpassword123"
+                                    },
+                                    "departement": {
+                                        "type": "string",
+                                        "example": "Informatique"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Profil mis à jour avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Profil mis à jour avec succès."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Encadreur non trouvé",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "example": "Encadreur non trouvé"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation échouée",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "The given data was invalid."
+                                        },
+                                        "errors": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/rapport": {
+            "get": {
+                "tags": [
+                    "Encadreur"
+                ],
+                "summary": "Consulter le rapport de l'encadreur connecté",
+                "description": "L'encadreur peut consulter ses rapports journaliers. Requiert l'authentification Sanctum.",
+                "operationId": "24348935815469b5268893a61de5ef1f",
+                "responses": {
+                    "200": {
+                        "description": "Retourne le rapport",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Voici votre rapport."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Non autorisé",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Unauthenticated."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/stagiaires/{stagiaireId}/objectifs": {
+            "get": {
+                "tags": [
+                    "Objectifs"
+                ],
+                "summary": "Lister les objectifs d’un stagiaire",
+                "description": "Permet à l'encadreur connecté de voir les objectifs d’un stagiaire spécifique.",
+                "operationId": "21aae1b749ad54d25c0d78fec4d5d366",
+                "parameters": [
+                    {
+                        "name": "stagiaireId",
+                        "in": "path",
+                        "description": "ID du stagiaire",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 5
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Liste des objectifs",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "properties": {
+                                            "id": {
+                                                "type": "integer",
+                                                "example": 1
+                                            },
+                                            "titre": {
+                                                "type": "string",
+                                                "example": "Développer une API"
+                                            },
+                                            "description": {
+                                                "type": "string",
+                                                "example": "Créer les endpoints pour la gestion des utilisateurs"
+                                            },
+                                            "type": {
+                                                "type": "string",
+                                                "example": "Développement"
+                                            },
+                                            "nature": {
+                                                "type": "string",
+                                                "example": "Individuel"
+                                            },
+                                            "quantite": {
+                                                "type": "integer",
+                                                "example": 10
+                                            },
+                                            "debut": {
+                                                "type": "string",
+                                                "format": "date-time",
+                                                "example": "2025-08-20 10:00:00"
+                                            },
+                                            "fin": {
+                                                "type": "string",
+                                                "format": "date-time",
+                                                "example": "2025-09-01 18:00:00"
+                                            },
+                                            "statut": {
+                                                "type": "string",
+                                                "example": "en attente"
+                                            }
+                                        },
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Objectifs"
+                ],
+                "summary": "Créer un objectif pour un stagiaire",
+                "description": "Un encadreur authentifié peut créer un objectif pour un stagiaire donné.",
+                "operationId": "f0d595f37551490131050f4f04f61e7d",
+                "parameters": [
+                    {
+                        "name": "stagiaireId",
+                        "in": "path",
+                        "description": "ID du stagiaire",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 5
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "titre",
+                                    "description",
+                                    "type",
+                                    "nature",
+                                    "quantite",
+                                    "fin"
+                                ],
+                                "properties": {
+                                    "titre": {
+                                        "type": "string",
+                                        "example": "Réaliser un rapport"
+                                    },
+                                    "description": {
+                                        "type": "string",
+                                        "example": "Écrire le rapport hebdomadaire"
+                                    },
+                                    "type": {
+                                        "type": "string",
+                                        "example": "Rédaction"
+                                    },
+                                    "nature": {
+                                        "type": "string",
+                                        "example": "Individuel"
+                                    },
+                                    "quantite": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "fin": {
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "example": "2025-09-10 18:00:00"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Objectif créé avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Objectif créé avec succès"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/objectifs/{id}": {
+            "get": {
+                "tags": [
+                    "Objectifs"
+                ],
+                "summary": "Consulter un objectif spécifique",
+                "description": "Un encadreur peut consulter le détail d’un objectif précis.",
+                "operationId": "d239af52a59dee1763383a4a28e9c490",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID de l'objectif",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 2
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Détails de l'objectif",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "id": {
+                                            "type": "integer",
+                                            "example": 2
+                                        },
+                                        "titre": {
+                                            "type": "string",
+                                            "example": "Finaliser la documentation"
+                                        },
+                                        "description": {
+                                            "type": "string",
+                                            "example": "Documenter toutes les routes de l’API"
+                                        },
+                                        "statut": {
+                                            "type": "string",
+                                            "example": "terminé"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Objectifs"
+                ],
+                "summary": "Mettre à jour un objectif",
+                "description": "Un encadreur peut modifier un objectif existant.",
+                "operationId": "714600e65225671a32aac084506fd332",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID de l'objectif",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 3
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "titre": {
+                                        "type": "string",
+                                        "example": "API améliorée"
+                                    },
+                                    "description": {
+                                        "type": "string",
+                                        "example": "Ajouter la documentation Swagger"
+                                    },
+                                    "type": {
+                                        "type": "string",
+                                        "example": "Développement"
+                                    },
+                                    "nature": {
+                                        "type": "string",
+                                        "example": "Individuel"
+                                    },
+                                    "quantite": {
+                                        "type": "integer",
+                                        "example": 2
+                                    },
+                                    "fin": {
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "example": "2025-09-20 18:00:00"
+                                    },
+                                    "statut": {
+                                        "type": "string",
+                                        "example": "en cours"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Objectif mis à jour avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Objectif mis à jour avec succès"
+                                        },
+                                        "objectif": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Objectifs"
+                ],
+                "summary": "Supprimer un objectif",
+                "description": "Un encadreur peut supprimer un objectif existant.",
+                "operationId": "a98046a1a5ecee8c4379102667c08fc9",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID de l'objectif",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 4
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Objectif supprimé avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Objectif supprimé avec succès"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/rapports/generer": {
+            "post": {
+                "tags": [
+                    "Rapports"
+                ],
+                "summary": "Générer le rapport journalier (Stagiaire connecté)",
+                "description": "Permet à un stagiaire authentifié via Sanctum de générer son rapport journalier à partir de ses objectifs et commentaires.",
+                "operationId": "8e70e24b25be28f86bf187aaea41c830",
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "date": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2025-08-20"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Rapport généré avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "rapport": {
+                                            "properties": {
+                                                "id": {
+                                                    "type": "integer",
+                                                    "example": 1
+                                                },
+                                                "date": {
+                                                    "type": "string",
+                                                    "format": "date",
+                                                    "example": "2025-08-20"
+                                                },
+                                                "stagiaire_id": {
+                                                    "type": "integer",
+                                                    "example": 3
+                                                },
+                                                "contenu": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "properties": {
+                                                            "titre": {
+                                                                "type": "string",
+                                                                "example": "Objectif 1"
+                                                            },
+                                                            "description": {
+                                                                "type": "string",
+                                                                "example": "Tâche X"
+                                                            },
+                                                            "statut": {
+                                                                "type": "string",
+                                                                "example": "en attente"
+                                                            },
+                                                            "commentaires": {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string",
+                                                                    "example": "Besoin de plus de détails"
+                                                                }
+                                                            }
+                                                        },
+                                                        "type": "object"
+                                                    }
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/rapports/mes-rapports": {
+            "get": {
+                "tags": [
+                    "Rapports"
+                ],
+                "summary": "Lister ses rapports (Stagiaire connecté)",
+                "description": "Retourne tous les rapports générés par le stagiaire actuellement authentifié.",
+                "operationId": "7352b4e1f59f500f7cc7e56a3d8cee55",
+                "responses": {
+                    "200": {
+                        "description": "Liste des rapports",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "properties": {
+                                            "id": {
+                                                "type": "integer",
+                                                "example": 1
+                                            },
+                                            "date": {
+                                                "type": "string",
+                                                "format": "date",
+                                                "example": "2025-08-20"
+                                            },
+                                            "stagiaire_id": {
+                                                "type": "integer",
+                                                "example": 3
+                                            },
+                                            "contenu": {
+                                                "type": "array",
+                                                "items": {
+                                                    "properties": {
+                                                        "titre": {
+                                                            "type": "string",
+                                                            "example": "Objectif 1"
+                                                        },
+                                                        "description": {
+                                                            "type": "string",
+                                                            "example": "Tâche X"
+                                                        },
+                                                        "statut": {
+                                                            "type": "string",
+                                                            "example": "en attente"
+                                                        },
+                                                        "commentaires": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "type": "string",
+                                                                "example": "Très bon travail"
+                                                            }
+                                                        }
+                                                    },
+                                                    "type": "object"
+                                                }
+                                            }
+                                        },
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/rapports/generer/{stagiaireId}": {
+            "post": {
+                "tags": [
+                    "Rapports"
+                ],
+                "summary": "Générer un rapport pour un stagiaire (Encadreur)",
+                "description": "Un encadreur peut générer un rapport pour un stagiaire spécifique, basé sur ses objectifs de la journée.",
+                "operationId": "12e8a98e712d1cce20c800aec815dd78",
+                "parameters": [
+                    {
+                        "name": "stagiaireId",
+                        "in": "path",
+                        "description": "ID du stagiaire",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 5
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "date": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2025-08-20"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Rapport généré avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "rapport": {
+                                            "properties": {
+                                                "id": {
+                                                    "type": "integer",
+                                                    "example": 10
+                                                },
+                                                "date": {
+                                                    "type": "string",
+                                                    "format": "date",
+                                                    "example": "2025-08-20"
+                                                },
+                                                "stagiaire_id": {
+                                                    "type": "integer",
+                                                    "example": 5
+                                                },
+                                                "contenu": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "properties": {
+                                                            "titre": {
+                                                                "type": "string",
+                                                                "example": "Objectif Y"
+                                                            },
+                                                            "description": {
+                                                                "type": "string",
+                                                                "example": "Faire le test unitaire"
+                                                            },
+                                                            "statut": {
+                                                                "type": "string",
+                                                                "example": "terminé"
+                                                            },
+                                                            "commentaires": {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string",
+                                                                    "example": "À améliorer"
+                                                                }
+                                                            }
+                                                        },
+                                                        "type": "object"
+                                                    }
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/stagiaire/profil": {
+            "put": {
+                "tags": [
+                    "Stagiaire"
+                ],
+                "summary": "Modifier son profil",
+                "description": "Seul le stagiaire connecté peut modifier son profil",
+                "operationId": "46757862f766e6dd00297b5255c71940",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "username",
+                                    "email",
+                                    "age",
+                                    "niv_scolaire",
+                                    "ecole",
+                                    "dte_debut_stage",
+                                    "dte_fin_stage",
+                                    "departement",
+                                    "statut",
+                                    "image"
+                                ],
+                                "properties": {
+                                    "username": {
+                                        "type": "string"
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "age": {
+                                        "type": "integer"
+                                    },
+                                    "niv_scolaire": {
+                                        "type": "string"
+                                    },
+                                    "ecole": {
+                                        "type": "string"
+                                    },
+                                    "dte_debut_stage": {
+                                        "type": "string",
+                                        "format": "date"
+                                    },
+                                    "dte_fin_stage": {
+                                        "type": "string",
+                                        "format": "date"
+                                    },
+                                    "departement": {
+                                        "type": "string"
+                                    },
+                                    "statut": {
+                                        "type": "string"
+                                    },
+                                    "image": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Profil mis à jour avec succès"
+                    },
+                    "404": {
+                        "description": "Stagiaire non trouvé"
+                    },
+                    "401": {
+                        "description": "Non autorisé"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/stagiaire/objectifs/{objectifId}/valider": {
+            "post": {
+                "tags": [
+                    "Stagiaire"
+                ],
+                "summary": "Valider un objectif",
+                "description": "Le stagiaire valide un objectif comme terminé",
+                "operationId": "5e4958a36e3bc0d4dd7142e0fc4dd2ea",
+                "parameters": [
+                    {
+                        "name": "objectifId",
+                        "in": "path",
+                        "description": "ID de l'objectif",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Objectif validé"
+                    },
+                    "401": {
+                        "description": "Non autorisé"
+                    },
+                    "404": {
+                        "description": "Objectif non trouvé"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/stagiaire/rapport": {
+            "get": {
+                "tags": [
+                    "Stagiaire"
+                ],
+                "summary": "Consulter son rapport",
+                "description": "Retourne le rapport du stagiaire connecté",
+                "operationId": "b099e4a79b10710c2f2fcf31eda2bb32",
+                "responses": {
+                    "200": {
+                        "description": "Rapport récupéré avec succès"
+                    },
+                    "401": {
+                        "description": "Non autorisé"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/stagiaire/objectifs": {
+            "get": {
+                "tags": [
+                    "Stagiaire"
+                ],
+                "summary": "Lister ses objectifs",
+                "description": "Retourne la liste des objectifs du stagiaire connecté",
+                "operationId": "2dc8f437d3c224285332719ac1c66103",
+                "responses": {
+                    "200": {
+                        "description": "Liste des objectifs du stagiaire"
+                    },
+                    "401": {
+                        "description": "Non autorisé"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/stagiaire/objectifs/{objectifId}/commentaires": {
+            "get": {
+                "tags": [
+                    "Stagiaire"
+                ],
+                "summary": "Lister les commentaires d’un objectif",
+                "description": "Retourne tous les commentaires associés à un objectif",
+                "operationId": "48e5aafc8cfc73730f6ed4bc221f7721",
+                "parameters": [
+                    {
+                        "name": "objectifId",
+                        "in": "path",
+                        "description": "ID de l'objectif",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Commentaires récupérés avec succès"
+                    },
+                    "401": {
+                        "description": "Non autorisé"
+                    },
+                    "404": {
+                        "description": "Objectif non trouvé"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Stagiaire"
+                ],
+                "summary": "Ajouter ou mettre à jour un commentaire",
+                "description": "Le stagiaire peut commenter ou mettre à jour son commentaire sur un objectif",
+                "operationId": "74fa838ad84d6ed39916f1449572e2ed",
+                "parameters": [
+                    {
+                        "name": "objectifId",
+                        "in": "path",
+                        "description": "ID de l'objectif",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "commentaire"
+                                ],
+                                "properties": {
+                                    "commentaire": {
+                                        "type": "string",
+                                        "maxLength": 1000
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Commentaire ajouté ou mis à jour avec succès"
+                    },
+                    "401": {
+                        "description": "Non autorisé"
+                    },
+                    "404": {
+                        "description": "Objectif non trouvé"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "User": {
+                "title": "Utilisateur",
+                "description": "Modèle représentant un utilisateur de l’application",
+                "properties": {
+                    "updated_at": {
+                        "title": "Mis à jour le",
+                        "description": "Date de mise à jour du compte",
+                        "format": "datetime",
+                        "example": "2025-08-20T12:34:56Z"
+                    }
+                },
+                "type": "object",
+                "xml": {
+                    "name": "User"
+                }
+            }
+        },
+        "securitySchemes": {
+            "sanctum": {
+                "type": "apiKey",
+                "description": "Enter token in format (Bearer <token>)",
+                "name": "Authorization",
+                "in": "header"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Encadreur",
+            "description": "Opérations réservées aux encadreurs"
+        },
+        {
+            "name": "Objectifs",
+            "description": "Gestion des objectifs par les encadreurs"
+        },
+        {
+            "name": "Rapports",
+            "description": "Gestion des rapports journaliers (protégé par Sanctum)"
+        },
+        {
+            "name": "Stagiaire",
+            "description": "Opérations réservées aux stagiaires"
+        },
+        {
+            "name": "Authentification",
+            "description": "Authentification"
+        },
+        {
+            "name": "Gestion Utilisateurs",
+            "description": "Gestion Utilisateurs"
+        }
+    ],
+    "security": [
+        {
+            "sanctum": []
+        }
+    ]
+}
