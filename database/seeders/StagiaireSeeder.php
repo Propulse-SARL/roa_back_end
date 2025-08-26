@@ -23,7 +23,6 @@ class StagiaireSeeder extends Seeder
             // Création du profil stagiaire lié au user
             Stagiaire::create([
                 'user_id' => $user->id,
-                'age' => rand(18, 30),
                 'niv_scolaire' => 'Licence',
                 'ecole' => 'Université X',
                 'dte_debut_stage' => now(),

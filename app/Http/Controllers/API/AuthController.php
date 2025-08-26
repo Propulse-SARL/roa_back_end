@@ -59,6 +59,23 @@ class AuthController extends Controller
                 'identifier' => ['Les informations d\'identification ne correspondent pas.'],
             ]);
         }
+        // Valeurs par défaut pour éviter Undefined variable
+        $departement = null;
+        $image = null;
+
+            // Chercher infos selon le rôle
+        if ($user->role === 'stagiaire' && $user->stagiaire) {
+            $departement = $user->stagiaire->departement;
+            $image = $user->stagiaire->image;
+        } elseif ($user->role === 'encadreur' && $user->encadreur) {
+            $departement = $user->encadreur->departement;
+            // si encadreur a aussi une image en DB
+            $image = $user->encadreur->image ?? null;
+        }
+
+        // On ajoute ces infos directement à l'objet user
+        $user->departement = $departement;
+        $user->image = $image;
 
         // Génération d'un token d'authentification (si vous utilisez des tokens)
         $token = $user->createToken('auth_token')->plainTextToken;
@@ -66,11 +83,12 @@ class AuthController extends Controller
         return response()->json([
             'message' => 'Connexion réussie',
             'token' => $token,
+            'user'=>$user,
         ], 200);
     }
     /**
      * @OA\Post(
-     *     path="/api/register/encadreur",
+     *     path="/api/register-encadreur",
      *     summary="Créer un encadreur",
      *     description="Uniquement un admin authentifié avec token peut créer un encadreur.",
      *     tags={"Gestion Utilisateurs"},
@@ -119,15 +137,16 @@ class AuthController extends Controller
             'user_id' => $user->id,
             'departement' => $validated['departement'],
         ]);
-
+        // $encadreur->load('user');
         return response()->json([
             'message' => 'Encadreur créé avec succès',
+            'username' => $encadreur->user->username, // récupéré via User
             'data' => $encadreur,
         ], 201);
     }
     /**
      * @OA\Post(
-     *     path="/api/register/stagiaire",
+     *     path="/api/register-stagiaire",
      *     summary="Créer un stagiaire",
      *     description="Uniquement un admin authentifié avec token peut créer un stagiaire.",
      *     tags={"Gestion Utilisateurs"},
@@ -139,7 +158,6 @@ class AuthController extends Controller
      *             @OA\Property(property="username", type="string", example="stagiaire1"),
      *             @OA\Property(property="email", type="string", example="stagiaire1@roa.com"),
      *             @OA\Property(property="password", type="string", example="secret123"),
-     *             @OA\Property(property="age", type="integer", example=22),
      *             @OA\Property(property="niv_scolaire", type="string", example="Licence 3"),
      *             @OA\Property(property="ecole", type="string", example="Université de Douala"),
      *             @OA\Property(property="dte_debut_stage", type="string", format="date", example="2025-08-01"),
@@ -166,7 +184,6 @@ class AuthController extends Controller
         'username' => 'required|string|unique:users,username',
         'email' => 'required|email|unique:users,email',
         'password' => 'required|string|min:6',
-        'age' => 'required|integer',
         'niv_scolaire' => 'required|string|max:255',
         'ecole' => 'required|string|max:255',
         'dte_debut_stage' => 'required|date', // Ajout de la validation
@@ -193,7 +210,6 @@ class AuthController extends Controller
         // Création du stagiaire
         $stagiaire = Stagiaire::create([
             'user_id' => $user->id,
-            'age' => $validated['age'],
             'niv_scolaire' => $validated['niv_scolaire'],
             'ecole' => $validated['ecole'],
             'dte_debut_stage' => $validated['dte_debut_stage'],
@@ -205,6 +221,7 @@ class AuthController extends Controller
 
         return response()->json([
             'message' => 'Stagiaire créé avec succès',
+            'username' => $stagiaire->user->username, // récupéré via User
             'data' => $stagiaire,
         ], 201);
     } catch (\Exception $e) {

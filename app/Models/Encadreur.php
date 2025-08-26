@@ -14,7 +14,6 @@ class Encadreur extends Model
         'user_id',
         'nom',
         'prenom',
-        'age',
         'email',
         'departement',
         'mot_de_passe'

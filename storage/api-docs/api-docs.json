@@ -74,14 +74,14 @@
                 }
             }
         },
-        "/api/register/encadreur": {
+        "/api/register-encadreur": {
             "post": {
                 "tags": [
                     "Gestion Utilisateurs"
                 ],
                 "summary": "Créer un encadreur",
                 "description": "Uniquement un admin authentifié avec token peut créer un encadreur.",
-                "operationId": "5e6eca77c5addfa59f5e69d8d0eef5dc",
+                "operationId": "ab0d648dac84d3fe4ef4c1aba692e3a6",
                 "requestBody": {
                     "required": true,
                     "content": {
@@ -143,14 +143,14 @@
                 ]
             }
         },
-        "/api/register/stagiaire": {
+        "/api/register-stagiaire": {
             "post": {
                 "tags": [
                     "Gestion Utilisateurs"
                 ],
                 "summary": "Créer un stagiaire",
                 "description": "Uniquement un admin authentifié avec token peut créer un stagiaire.",
-                "operationId": "630cde126d197e4834e8dbad892bba0b",
+                "operationId": "10aca286cb4619487105472926a1e0cb",
                 "requestBody": {
                     "required": true,
                     "content": {
@@ -181,10 +181,6 @@
                                     "password": {
                                         "type": "string",
                                         "example": "secret123"
-                                    },
-                                    "age": {
-                                        "type": "integer",
-                                        "example": 22
                                     },
                                     "niv_scolaire": {
                                         "type": "string",
@@ -387,6 +383,195 @@
                                         "message": {
                                             "type": "string",
                                             "example": "Unauthenticated."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/encadreurs": {
+            "get": {
+                "tags": [
+                    "Gestion Encadreurs"
+                ],
+                "summary": "Lister les encadreurs",
+                "description": "Seul un administrateur peut voir la liste des encadreurs.",
+                "operationId": "1948a49111910ff6872d2d96117bcca8",
+                "responses": {
+                    "200": {
+                        "description": "Liste des encadreurs récupérée avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Liste des encadreurs récupérée avec succès"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "integer",
+                                                        "example": 1
+                                                    },
+                                                    "departement": {
+                                                        "type": "string",
+                                                        "example": "Informatique"
+                                                    },
+                                                    "user": {
+                                                        "properties": {
+                                                            "id": {
+                                                                "type": "integer",
+                                                                "example": 10
+                                                            },
+                                                            "username": {
+                                                                "type": "string",
+                                                                "example": "encadreur1"
+                                                            },
+                                                            "email": {
+                                                                "type": "string",
+                                                                "example": "encadreur1@roa.com"
+                                                            }
+                                                        },
+                                                        "type": "object"
+                                                    }
+                                                },
+                                                "type": "object"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/encadreurs/{id}": {
+            "get": {
+                "tags": [
+                    "Gestion Encadreurs"
+                ],
+                "summary": "Récupérer un encadreur par ID",
+                "description": "Seul un administrateur peut voir les détails d’un encadreur.",
+                "operationId": "66d61b7c6fdd7e4285274cdc337e3f64",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID de l'encadreur",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Encadreur trouvé",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Encadreur récupéré avec succès"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Encadreur non trouvé",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Encadreur non trouvé"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Gestion Encadreurs"
+                ],
+                "summary": "Supprimer un encadreur",
+                "description": "Seul un administrateur peut supprimer un encadreur.",
+                "operationId": "f8e9cc4441be6bc260931b8aa373a1e4",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID de l'encadreur à supprimer",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Encadreur supprimé avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Encadreur supprimé avec succès"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Encadreur non trouvé",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Encadreur non trouvé"
                                         }
                                     },
                                     "type": "object"
@@ -1069,9 +1254,6 @@
                                         "type": "string",
                                         "nullable": true
                                     },
-                                    "age": {
-                                        "type": "integer"
-                                    },
                                     "niv_scolaire": {
                                         "type": "string"
                                     },
@@ -1292,6 +1474,230 @@
                     }
                 ]
             }
+        },
+        "/api/stagiaires": {
+            "get": {
+                "tags": [
+                    "Gestion Stagiaires"
+                ],
+                "summary": "Lister les stagiaires",
+                "description": "Récupère la liste de tous les stagiaires avec les informations de l'utilisateur associé.",
+                "operationId": "edcc360ed91cc0c7e7c9719cfa39fc70",
+                "responses": {
+                    "200": {
+                        "description": "Liste des stagiaires récupérée avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Liste des stagiaires récupérée avec succès"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "integer",
+                                                        "example": 1
+                                                    },
+                                                    "nom": {
+                                                        "type": "string",
+                                                        "example": "Doe"
+                                                    },
+                                                    "prenom": {
+                                                        "type": "string",
+                                                        "example": "John"
+                                                    },
+                                                    "user": {
+                                                        "properties": {
+                                                            "id": {
+                                                                "type": "integer",
+                                                                "example": 10
+                                                            },
+                                                            "username": {
+                                                                "type": "string",
+                                                                "example": "johndoe"
+                                                            },
+                                                            "email": {
+                                                                "type": "string",
+                                                                "example": "johndoe@example.com"
+                                                            }
+                                                        },
+                                                        "type": "object"
+                                                    }
+                                                },
+                                                "type": "object"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/stagiaires/{id}": {
+            "get": {
+                "tags": [
+                    "Gestion Stagiaires"
+                ],
+                "summary": "Récupérer un stagiaire par son ID",
+                "description": "Retourne les informations d'un stagiaire avec l'utilisateur lié.",
+                "operationId": "a03688212dc6dd7a37dbb915153da237",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID du stagiaire",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Stagiaire récupéré avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Stagiaire récupéré avec succès"
+                                        },
+                                        "data": {
+                                            "properties": {
+                                                "id": {
+                                                    "type": "integer",
+                                                    "example": 1
+                                                },
+                                                "nom": {
+                                                    "type": "string",
+                                                    "example": "Doe"
+                                                },
+                                                "prenom": {
+                                                    "type": "string",
+                                                    "example": "John"
+                                                },
+                                                "user": {
+                                                    "properties": {
+                                                        "id": {
+                                                            "type": "integer",
+                                                            "example": 10
+                                                        },
+                                                        "username": {
+                                                            "type": "string",
+                                                            "example": "johndoe"
+                                                        },
+                                                        "email": {
+                                                            "type": "string",
+                                                            "example": "johndoe@example.com"
+                                                        }
+                                                    },
+                                                    "type": "object"
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Stagiaire non trouvé",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Stagiaire non trouvé"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Gestion Stagiaires"
+                ],
+                "summary": "Supprimer un stagiaire par son ID",
+                "description": "Supprime un stagiaire existant.",
+                "operationId": "70d0c2a3514118d9854d145c83494d41",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID du stagiaire à supprimer",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Stagiaire supprimé avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Stagiaire supprimé avec succès"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Stagiaire non trouvé",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Stagiaire non trouvé"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
         }
     },
     "components": {
@@ -1346,6 +1752,14 @@
         {
             "name": "Gestion Utilisateurs",
             "description": "Gestion Utilisateurs"
+        },
+        {
+            "name": "Gestion Encadreurs",
+            "description": "Gestion Encadreurs"
+        },
+        {
+            "name": "Gestion Stagiaires",
+            "description": "Gestion Stagiaires"
         }
     ],
     "security": [

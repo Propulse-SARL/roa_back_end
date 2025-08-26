@@ -14,7 +14,6 @@ return new class extends Migration
         Schema::create('stagiaires', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
-            $table->integer('age'); // Champ obligatoire
             $table->string('niv_scolaire'); // Champ obligatoire
             $table->string('ecole'); // Champ obligatoire
             $table->date('dte_debut_stage'); // Champ obligatoire

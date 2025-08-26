@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
+use App\Models\Encadreur;
 use Illuminate\Http\Request;
 use App\Models\Objectif; // Assurez-vous d'importer votre modèle
 use Illuminate\Support\Facades\Auth;
@@ -112,4 +113,136 @@ class EncadreurController extends Controller
         // Logique pour consulter un rapport (à définir selon vos besoins)
         return response()->json(['message' => 'Voici votre rapport.']);
     }
+
+    //Gestion des encardreurs
+
+    /**
+     * @OA\Get(
+     *     path="/api/encadreurs",
+     *     summary="Lister les encadreurs",
+     *     description="Seul un administrateur peut voir la liste des encadreurs.",
+     *     tags={"Gestion Encadreurs"},
+     *     security={{"sanctum": {}}},
+     *     @OA\Response(
+     *         response=200,
+     *         description="Liste des encadreurs récupérée avec succès",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="message", type="string", example="Liste des encadreurs récupérée avec succès"),
+     *             @OA\Property(
+     *                 property="data",
+     *                 type="array",
+     *                 @OA\Items(
+     *                     @OA\Property(property="id", type="integer", example=1),
+     *                     @OA\Property(property="departement", type="string", example="Informatique"),
+     *                     @OA\Property(
+     *                         property="user",
+     *                         type="object",
+     *                         @OA\Property(property="id", type="integer", example=10),
+     *                         @OA\Property(property="username", type="string", example="encadreur1"),
+     *                         @OA\Property(property="email", type="string", example="encadreur1@roa.com")
+     *                     )
+     *                 )
+     *             )
+     *         )
+     *     )
+     * )
+     */
+    public function getEncadreurs()
+    {
+        $encadreurs = Encadreur::with('user')->get();
+
+        return response()->json([
+            'message' => 'Liste des encadreurs récupérée avec succès',
+            'data' => $encadreurs
+        ], 200);
+    }
+
+    /**
+     * @OA\Get(
+     *     path="/api/encadreurs/{id}",
+     *     summary="Récupérer un encadreur par ID",
+     *     description="Seul un administrateur peut voir les détails d’un encadreur.",
+     *     tags={"Gestion Encadreurs"},
+     *     security={{"sanctum": {}}},
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *         description="ID de l'encadreur",
+     *         @OA\Schema(type="integer", example=1)
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Encadreur trouvé",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="message", type="string", example="Encadreur récupéré avec succès"),
+     *             @OA\Property(property="data", type="object")
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=404,
+     *         description="Encadreur non trouvé",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="message", type="string", example="Encadreur non trouvé")
+     *         )
+     *     )
+     * )
+     */
+    public function getEncadreurById($id)
+    {
+        $encadreur = Encadreur::with('user')->find($id);
+
+        if (!$encadreur) {
+            return response()->json(['message' => 'Encadreur non trouvé'], 404);
+        }
+
+        return response()->json([
+            'message' => 'Encadreur récupéré avec succès',
+            'data' => $encadreur
+        ], 200);
+    }
+
+    /**
+     * @OA\Delete(
+     *     path="/api/encadreurs/{id}",
+     *     summary="Supprimer un encadreur",
+     *     description="Seul un administrateur peut supprimer un encadreur.",
+     *     tags={"Gestion Encadreurs"},
+     *     security={{"sanctum": {}}},
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *         description="ID de l'encadreur à supprimer",
+     *         @OA\Schema(type="integer", example=1)
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Encadreur supprimé avec succès",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="message", type="string", example="Encadreur supprimé avec succès")
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=404,
+     *         description="Encadreur non trouvé",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="message", type="string", example="Encadreur non trouvé")
+     *         )
+     *     )
+     * )
+     */
+    public function deleteEncadreur($id)
+    {
+        $encadreur = Encadreur::find($id);
+
+        if (!$encadreur) {
+            return response()->json(['message' => 'Encadreur non trouvé'], 404);
+        }
+
+        $encadreur->delete();
+
+        return response()->json(['message' => 'Encadreur supprimé avec succès'], 200);
+    }
+
 }

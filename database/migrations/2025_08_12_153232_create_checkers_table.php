@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('stagiaire_id')->constrained('stagiaires')->onDelete('cascade');
             $table->foreignId('objectif_id')->constrained('objectifs')->onDelete('cascade');
             $table->text('commentaire');
-            $table->timestamps(); // 👉 ajoute cette ligne
+            $table->timestamps(); //ajoute cette ligne
         });
     }
 

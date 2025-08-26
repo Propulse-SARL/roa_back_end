@@ -19,6 +19,7 @@ use App\Models\Stagiaire;
 
 class StagiaireController extends Controller
 {
+
    /**
      * @OA\Put(
      *     path="/api/stagiaire/profil",
@@ -33,7 +34,6 @@ class StagiaireController extends Controller
      *              @OA\Property(property="username", type="string"),
      *              @OA\Property(property="email", type="string", format="email"),
      *              @OA\Property(property="password", type="string", nullable=true),
-     *              @OA\Property(property="age", type="integer"),
      *              @OA\Property(property="niv_scolaire", type="string"),
      *              @OA\Property(property="ecole", type="string"),
      *              @OA\Property(property="dte_debut_stage", type="string", format="date"),
@@ -55,7 +55,6 @@ class StagiaireController extends Controller
         'username' => 'required|string|unique:users,username,' . Auth::id(),
         'email' => 'required|email|unique:users,email,' . Auth::id(),
         'password' => 'nullable|string|min:6', // Password peut être optionnel
-        'age' => 'required|integer',
         'niv_scolaire' => 'required|string|max:255',
         'ecole' => 'required|string|max:255',
         'dte_debut_stage' => 'required|date',
@@ -232,5 +231,158 @@ public function validerObjectif($objectifId)
 
     return response()->json($objectif->commentaires);
    }
+
+   //Gestion des stagiaires
+
+    /**
+     * @OA\Get(
+     *     path="/api/stagiaires",
+     *     summary="Lister les stagiaires",
+     *     description="Récupère la liste de tous les stagiaires avec les informations de l'utilisateur associé.",
+     *     tags={"Gestion Stagiaires"},
+     *     security={{"sanctum": {}}},
+     *     @OA\Response(
+     *         response=200,
+     *         description="Liste des stagiaires récupérée avec succès",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="message", type="string", example="Liste des stagiaires récupérée avec succès"),
+     *             @OA\Property(
+     *                 property="data",
+     *                 type="array",
+     *                 @OA\Items(
+     *                     type="object",
+     *                     @OA\Property(property="id", type="integer", example=1),
+     *                     @OA\Property(property="nom", type="string", example="Doe"),
+     *                     @OA\Property(property="prenom", type="string", example="John"),
+     *                     @OA\Property(
+     *                         property="user",
+     *                         type="object",
+     *                         @OA\Property(property="id", type="integer", example=10),
+     *                         @OA\Property(property="username", type="string", example="johndoe"),
+     *                         @OA\Property(property="email", type="string", example="johndoe@example.com")
+     *                     )
+     *                 )
+     *             )
+     *         )
+     *     )
+     * )
+     */
+   public function getStagiaires()
+    {
+    // Charger stagiaire + infos utilisateur lié avec id (decroissant)
+    $stagiaires = Stagiaire::with('user')->orderBy('id', 'desc')->get();
+
+    return response()->json([
+        'message' => 'Liste des stagiaires récupérée avec succès',
+        'data' => $stagiaires,
+    ], 200);
+    }
+   /**
+     * @OA\Get(
+     *     path="/api/stagiaires/{id}",
+     *     summary="Récupérer un stagiaire par son ID",
+     *     description="Retourne les informations d'un stagiaire avec l'utilisateur lié.",
+     *     tags={"Gestion Stagiaires"},
+     *     security={{"sanctum": {}}},
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         description="ID du stagiaire",
+     *         required=true,
+     *         @OA\Schema(type="integer", example=1)
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Stagiaire récupéré avec succès",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="message", type="string", example="Stagiaire récupéré avec succès"),
+     *             @OA\Property(
+     *                 property="data",
+     *                 type="object",
+     *                 @OA\Property(property="id", type="integer", example=1),
+     *                 @OA\Property(property="nom", type="string", example="Doe"),
+     *                 @OA\Property(property="prenom", type="string", example="John"),
+     *                 @OA\Property(
+     *                     property="user",
+     *                     type="object",
+     *                     @OA\Property(property="id", type="integer", example=10),
+     *                     @OA\Property(property="username", type="string", example="johndoe"),
+     *                     @OA\Property(property="email", type="string", example="johndoe@example.com")
+     *                 )
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=404,
+     *         description="Stagiaire non trouvé",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="message", type="string", example="Stagiaire non trouvé")
+     *         )
+     *     )
+     * )
+     */
+    public function getStagiaireById($id)
+    {
+        $stagiaire = Stagiaire::with('user')->find($id);
+
+        if (!$stagiaire) {
+            return response()->json([
+                'message' => 'Stagiaire non trouvé'
+            ], 404);
+        }
+
+        return response()->json([
+            'message' => 'Stagiaire récupéré avec succès',
+            'data' => $stagiaire
+        ], 200);
+    }
+
+    /**
+     * @OA\Delete(
+     *     path="/api/stagiaires/{id}",
+     *     summary="Supprimer un stagiaire par son ID",
+     *     description="Supprime un stagiaire existant.",
+     *     tags={"Gestion Stagiaires"},
+     *     security={{"sanctum": {}}},
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         description="ID du stagiaire à supprimer",
+     *         required=true,
+     *         @OA\Schema(type="integer", example=1)
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Stagiaire supprimé avec succès",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="message", type="string", example="Stagiaire supprimé avec succès")
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=404,
+     *         description="Stagiaire non trouvé",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="message", type="string", example="Stagiaire non trouvé")
+     *         )
+     *     )
+     * )
+     */
+    public function deleteStagiaire($id)
+    {
+        $stagiaire = Stagiaire::find($id);
+
+        if (!$stagiaire) {
+            return response()->json([
+                'message' => 'Stagiaire non trouvé'
+            ], 404);
+        }
+
+        $stagiaire->delete();
+
+        return response()->json([
+            'message' => 'Stagiaire supprimé avec succès'
+        ], 200);
+    }
+
 
 }

@@ -10,11 +10,12 @@ class Stagiaire extends Model
 {
     use HasFactory,HasApiTokens;
 
+    protected $appends = ['username'];
+
     protected $fillable = [
         'user_id',
         'nom',
         'prenom',
-        'age',
         'email',
         'niv_scolaire',
         'ecole',
@@ -25,6 +26,11 @@ class Stagiaire extends Model
         'mot_de_passe',
         'image'
     ];
+
+    public function getUsernameAttribute()
+    {
+    return $this->user ? $this->user->username : null;
+    }
       //un stagiaire peut avoir plusieurs objectifs
       public function objectifs()
     {

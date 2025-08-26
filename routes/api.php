@@ -13,10 +13,23 @@ use Illuminate\Support\Facades\Route;
 
 Route::post('/login', [AuthController::class, 'login']);
 
-// Routes accessibles uniquement à l’admin
+// Groupe réservé à l'admin uniquement
 Route::middleware(['auth:sanctum', RoleMiddleware::class . ':admin'])->group(function () {
     Route::post('/register-encadreur', [AuthController::class, 'registerEncadreur']);
+    Route::get('/encadreurs', [EncadreurController::class, 'getEncadreurs']);
+    Route::get('/encadreurs/{id}', [EncadreurController::class, 'getEncadreurById']);
+    Route::delete('/encadreurs/{id}', [EncadreurController::class, 'deleteEncadreur']);
+});
+
+//Groupe réservé à l'admin ET aux encadreurs
+Route::middleware(['auth:sanctum', RoleMiddleware::class . ':admin,encadreur'])->group(function () {
     Route::post('/register-stagiaire', [AuthController::class, 'registerStagiaire']);
+    // Liste tous les stagiaires
+    Route::get('/stagiaires', [StagiaireController::class, 'getStagiaires']);
+    // Récupérer un stagiaire par son ID
+    Route::get('/stagiaires/{id}', [StagiaireController::class, 'getStagiaireById']);
+    // Supprimer un stagiaire par son ID
+    Route::delete('/stagiaires/{id}', [StagiaireController::class, 'deleteStagiaire']);
 });
 
 //Routes de la gestion des objectifs
